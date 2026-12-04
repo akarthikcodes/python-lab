@@ -35,21 +35,24 @@ def analyseTickets(data):
     print("Raw data:")
     print(data)
 
-    print("Tickets by id")
+    # Tickets by id
     data1 = {ticket['id']: ticket['priority'].upper() for ticket in data}
-    print(data1)
     
-    print('Open tickets by id')
+    # Open tickets by id
     data2 = {ticket['id']:ticket['priority'].upper() for ticket in data if ticket['status'].upper()=="OPEN"}
-    print(data2)
 
-    print('Count of tickets by priority')
+    # Count of tickets by priority
     data3={}
     for ticket in data:
         p = ticket['priority'].upper()
         data3.setdefault(p, 0)
         data3[p] +=1
-    print(data3)
+
+    return {
+        "tickets_by_id":data1,
+        "open_tickets":data2,
+        "priority_count":data3
+    }
 
 import json
 tickets = '''[
@@ -63,4 +66,4 @@ tickets = '''[
 
 data = json.loads(tickets)
 
-analyseTickets(data)
+print(analyseTickets(data))
