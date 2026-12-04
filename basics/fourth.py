@@ -44,19 +44,26 @@
 #     print(e)
 
 def analyse_tickets(tickets):
-    if not tickets:
-        return {"total_effort":0,"processed_tickets":0} 
+    # if not tickets:
+    #     return {"total_effort":0,"processed_tickets":0} 
     total_effort = 0
     processed_tickets = 0
-    for ticket in tickets:
-        try:
-            total_effort += int(ticket["effort"])
-            processed_tickets +=1
-        except ValueError as e:
-            print("Invalid value", e)
-        except KeyError as e:
-            print("Key not found", e)
-    
+
+    try:
+        for ticket in tickets:
+            try:
+                effort = int(ticket["effort"])
+            except ValueError as e:
+                print("Invalid value", e)
+            except KeyError as e:
+                print("Key not found", e)
+            except TypeError as e:
+                print("Invalid data type", e)
+            else:
+                total_effort += effort
+                processed_tickets +=1    
+    finally:
+        print("Ticket analysis attempt completed.")
     return {"total_effort":total_effort,"processed_tickets":processed_tickets}    
 
 import json
@@ -67,6 +74,8 @@ tickets ='''[
     {"id":104,"priority":"HIGH","effort":8},
     {"id":105,"priority":"LOW","effort":"invalid"}
 ]'''
+
+#tickets = '''[]'''
 
 data = json.loads(tickets)
 print(analyse_tickets(data))
